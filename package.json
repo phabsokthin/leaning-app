@@ -1,0 +1,74 @@
+{
+  "name": "react_electron_js",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:5174 && electron .\"",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "electron": "electron .",
+    "electron:mac": "vite build && tsc && electron-builder --mac",
+    "electron:win": "vite build && tsc && electron-builder --win",
+    "electron:all": "vite build && tsc && electron-builder --mac --win",
+    "electron:build": "vite build && tsc && electron-builder && rimraf release/*-unpacked release/*.yml release/*.blockmap",
+    "postbuild": "rimraf release/*-unpacked release/*.yml release/*.blockmap"
+  },
+  "dependencies": {
+    "electron-dl": "^4.0.0",
+    "framer-motion": "^12.38.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-icons": "^5.6.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.12.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "electron": "^42.0.1",
+    "electron-builder": "^26.8.1",
+    "eslint": "^10.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.5.0",
+    "rimraf": "^6.1.3",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.58.2",
+    "vite": "^8.0.10",
+    "wait-on": "^9.0.5"
+  },
+  "build": {
+    "appId": "com.learningapp.desktop",
+    "productName": "Learning-App",
+    "publish": null,
+    "directories": {
+      "output": "release"
+    },
+    "compression": "maximum",
+    "asar": true,
+    "asarUnpack": [
+      "**/*.node"
+    ],
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json",
+      "!node_modules/**/*",
+      "!src/**/*",
+      "!*.map"
+    ],
+    "mac": {
+      "target": "dmg",
+      "icon": "build/mac_logo.icns"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/desk_logo.ico"
+    }
+  }
+}
