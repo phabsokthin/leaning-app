@@ -13,15 +13,15 @@
     "electron:mac": "vite build && tsc && electron-builder --mac",
     "electron:win": "vite build && tsc && electron-builder --win",
     "electron:all": "vite build && tsc && electron-builder --mac --win",
-    "electron:build": "vite build && tsc && electron-builder && rimraf release/*-unpacked release/*.yml release/*.blockmap",
-    "postbuild": "rimraf release/*-unpacked release/*.yml release/*.blockmap"
+    "electron:build": "vite build && tsc && electron-builder && rimraf release/*-unpacked release/*.yml release/*.blockmap"
   },
   "dependencies": {
     "electron-dl": "^4.0.0",
     "framer-motion": "^12.38.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
-    "react-icons": "^5.6.0"
+    "react-icons": "^5.6.0",
+    "react-router-dom": "^6.30.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
